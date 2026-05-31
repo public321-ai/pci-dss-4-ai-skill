@@ -1,0 +1,104 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PCI DSS 4.0 Risk Register Schema",
+  "description": "Schema for PCI DSS compliance risk register entries",
+  "type": "object",
+  "required": ["risk_id", "requirement_id", "risk_description", "likelihood", "impact", "control_deficiency"],
+  "properties": {
+    "risk_id": {
+      "type": "string",
+      "description": "Unique risk identifier"
+    },
+    "requirement_id": {
+      "type": "string",
+      "description": "Linked PCI DSS requirement"
+    },
+    "control_name": {
+      "type": "string"
+    },
+    "risk_description": {
+      "type": "string",
+      "description": "Detailed description of the risk"
+    },
+    "threat_scenarios": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "affected_assets": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "likelihood": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "1=Rare, 5=Almost Certain"
+    },
+    "impact": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "1=Negligible, 5=Critical"
+    },
+    "control_deficiency": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "1=Fully Implemented, 5=Not Implemented"
+    },
+    "risk_score": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 125
+    },
+    "risk_rating": {
+      "type": "string",
+      "enum": ["Critical", "High", "Medium", "Low", "Informational"]
+    },
+    "current_controls": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "residual_risk": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 125
+    },
+    "residual_risk_rating": {
+      "type": "string",
+      "enum": ["Critical", "High", "Medium", "Low", "Informational"]
+    },
+    "treatment": {
+      "type": "string",
+      "description": "Planned risk treatment action"
+    },
+    "treatment_type": {
+      "type": "string",
+      "enum": ["Avoid", "Mitigate", "Transfer", "Accept"]
+    },
+    "owner": {
+      "type": "string",
+      "description": "Risk owner"
+    },
+    "target_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["Open", "In Progress", "Pending Review", "Closed", "Accepted"]
+    },
+    "review_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "linked_findings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "linked_gaps": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

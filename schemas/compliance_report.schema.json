@@ -1,0 +1,130 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PCI DSS 4.0 Compliance Report Schema",
+  "description": "Schema for PCI DSS assessment compliance reports",
+  "type": "object",
+  "required": ["report_id", "entity_name", "assessment_type", "assessment_period", "overall_status"],
+  "properties": {
+    "report_id": {
+      "type": "string"
+    },
+    "report_type": {
+      "type": "string",
+      "enum": ["ROC", "SAQ", "Gap Analysis", "Readiness Assessment", "Remediation Status"]
+    },
+    "entity_name": {
+      "type": "string"
+    },
+    "entity_type": {
+      "type": "string",
+      "enum": ["Merchant", "Service Provider", "Sub-Service Provider"]
+    },
+    "merchant_level": {
+      "type": "string",
+      "enum": ["1", "2", "3", "4", "N/A"]
+    },
+    "assessment_type": {
+      "type": "string",
+      "enum": ["Initial", "Annual", "Interim", "Follow-up", "Scope Change"]
+    },
+    "assessment_period": {
+      "type": "object",
+      "properties": {
+        "start_date": { "type": "string", "format": "date" },
+        "end_date": { "type": "string", "format": "date" }
+      }
+    },
+    "qsa_information": {
+      "type": "object",
+      "properties": {
+        "qsa_name": { "type": "string" },
+        "qsa_company": { "type": "string" },
+        "qsa_id": { "type": "string" },
+        "assessment_date": { "type": "string", "format": "date" }
+      }
+    },
+    "scope_summary": {
+      "type": "object",
+      "properties": {
+        "cde_description": { "type": "string" },
+        "in_scope_systems_count": { "type": "integer" },
+        "out_of_scope_systems_count": { "type": "integer" },
+        "third_party_count": { "type": "integer" },
+        "segmentation_used": { "type": "boolean" }
+      }
+    },
+    "overall_status": {
+      "type": "string",
+      "enum": ["Compliant", "Non-Compliant", "Compliant with Compensating Controls", "In Progress", "Not Assessed"]
+    },
+    "requirement_summary": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "domain": { "type": "string" },
+          "implemented": { "type": "integer" },
+          "partially_implemented": { "type": "integer" },
+          "not_implemented": { "type": "integer" },
+          "not_applicable": { "type": "integer" },
+          "compensating_controls": { "type": "integer" }
+        }
+      }
+    },
+    "findings_summary": {
+      "type": "object",
+      "properties": {
+        "critical": { "type": "integer" },
+        "high": { "type": "integer" },
+        "medium": { "type": "integer" },
+        "low": { "type": "integer" },
+        "informational": { "type": "integer" },
+        "total_open": { "type": "integer" },
+        "total_closed": { "type": "integer" }
+      }
+    },
+    "risk_summary": {
+      "type": "object",
+      "properties": {
+        "critical_risks": { "type": "integer" },
+        "high_risks": { "type": "integer" },
+        "medium_risks": { "type": "integer" },
+        "low_risks": { "type": "integer" },
+        "average_risk_score": { "type": "number" }
+      }
+    },
+    "readiness_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "key_findings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "remediation_summary": {
+      "type": "object",
+      "properties": {
+        "total_remediations": { "type": "integer" },
+        "completed": { "type": "integer" },
+        "in_progress": { "type": "integer" },
+        "overdue": { "type": "integer" }
+      }
+    },
+    "next_assessment_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "report_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "confidentiality_statement": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PCI DSS 4.0 Evidence Schema",
+  "description": "Schema for audit evidence items",
+  "type": "object",
+  "required": ["evidence_id", "control_requirement", "type", "description", "date"],
+  "properties": {
+    "evidence_id": {
+      "type": "string",
+      "description": "Unique evidence identifier"
+    },
+    "control_requirement": {
+      "type": "string",
+      "description": "PCI DSS requirement this evidence supports"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["Policy", "Procedure", "Configuration", "Log", "Scan Report", "Penetration Test", "Screenshot", "Attestation", "Certificate", "Contract", "Test Result", "Interview Notes", "Other"]
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed description of the evidence"
+    },
+    "source": {
+      "type": "string",
+      "description": "System or person that generated the evidence"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date evidence was generated/collected"
+    },
+    "valid_from": {
+      "type": "string",
+      "format": "date"
+    },
+    "valid_until": {
+      "type": "string",
+      "format": "date"
+    },
+    "strength": {
+      "type": "string",
+      "enum": ["Strong", "Medium", "Weak", "Invalid"]
+    },
+    "completeness": {
+      "type": "string",
+      "enum": ["Complete", "Partial", "Insufficient"]
+    },
+    "relevance": {
+      "type": "string",
+      "enum": ["Direct", "Indirect", "Not Relevant"]
+    },
+    "accuracy": {
+      "type": "string",
+      "enum": ["Verified", "Unverified", "Questionable"]
+    },
+    "location": {
+      "type": "string",
+      "description": "File path, URL, or storage location"
+    },
+    "file_hash": {
+      "type": "string",
+      "description": "SHA-256 hash for integrity verification"
+    },
+    "collector": {
+      "type": "string",
+      "description": "Person or system that collected the evidence"
+    },
+    "collection_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "assessor_notes": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["Submitted", "Under Review", "Accepted", "Rejected", "Supplemental Requested"]
+    },
+    "linked_controls": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

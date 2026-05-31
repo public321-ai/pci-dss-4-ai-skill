@@ -1,0 +1,26 @@
+{
+  "mapping_name": "PCI DSS 4.0 to GDPR Articles",
+  "version": "1.0.0",
+  "description": "Cross-reference mapping between PCI DSS 4.0 requirements and EU GDPR articles",
+  "mappings": [
+    {"pci_requirement": "3.1-3.7", "pci_title": "Protect Stored Account Data", "gdpr_articles": ["Art. 5(1)(f)", "Art. 25", "Art. 32"], "gdpr_titles": ["Integrity and confidentiality", "Data protection by design and by default", "Security of processing"], "mapping_type": "Direct", "notes": "Encryption and data protection align with GDPR security requirements"},
+    {"pci_requirement": "4.1-4.2", "pci_title": "Protect Cardholder Data in Transit", "gdpr_articles": ["Art. 5(1)(f)", "Art. 32"], "gdpr_titles": ["Integrity and confidentiality", "Security of processing"], "mapping_type": "Direct", "notes": "Encryption in transit supports GDPR Article 32"},
+    {"pci_requirement": "3.2", "pci_title": "Storage of account data is kept to a minimum", "gdpr_articles": ["Art. 5(1)(c)", "Art. 17"], "gdpr_titles": ["Data minimization", "Right to erasure"], "mapping_type": "Direct", "notes": "Data minimization principle aligns with GDPR Article 5(1)(c)"},
+    {"pci_requirement": "3.3", "pci_title": "Sensitive authentication data is not stored after authorization", "gdpr_articles": ["Art. 5(1)(e)", "Art. 17"], "gdpr_titles": ["Storage limitation", "Right to erasure"], "mapping_type": "Direct", "notes": "Data retention limits align with GDPR storage limitation principle"},
+    {"pci_requirement": "7.1-7.2", "pci_title": "Restrict Access to CHD by Business Need-to-Know", "gdpr_articles": ["Art. 5(1)(f)", "Art. 25", "Art. 32"], "gdpr_titles": ["Integrity and confidentiality", "Data protection by design and by default", "Security of processing"], "mapping_type": "Direct", "notes": "Access restriction supports GDPR security and privacy by design"},
+    {"pci_requirement": "8.1-8.6", "pci_title": "Identify Users and Authenticate Access", "gdpr_articles": ["Art. 5(1)(f)", "Art. 25", "Art. 32"], "gdpr_titles": ["Integrity and confidentiality", "Data protection by design and by default", "Security of processing"], "mapping_type": "Direct", "notes": "Authentication controls support GDPR Article 32 security requirements"},
+    {"pci_requirement": "9.1", "pci_title": "Restrict Physical Access to CHD", "gdpr_articles": ["Art. 5(1)(f)", "Art. 32"], "gdpr_titles": ["Integrity and confidentiality", "Security of processing"], "mapping_type": "Direct", "notes": "Physical security supports GDPR Article 32"},
+    {"pci_requirement": "10.1-10.7", "pci_title": "Log and Monitor Access", "gdpr_articles": ["Art. 5(1)(f)", "Art. 25", "Art. 32", "Art. 33"], "gdpr_titles": ["Integrity and confidentiality", "Data protection by design and by default", "Security of processing", "Notification of breach"], "mapping_type": "Direct", "notes": "Logging supports GDPR breach detection and notification requirements"},
+    {"pci_requirement": "12.8", "pci_title": "Third-Party Service Provider Management", "gdpr_articles": ["Art. 28", "Art. 29"], "gdpr_titles": ["Processor", "Processing under the authority of the controller or processor"], "mapping_type": "Direct", "notes": "TPSP management aligns with GDPR Article 28 processor requirements"},
+    {"pci_requirement": "12.9", "pci_title": "Security Incident Detection and Response", "gdpr_articles": ["Art. 33", "Art. 34"], "gdpr_titles": ["Notification of breach", "Communication of breach"], "mapping_type": "Direct", "notes": "Incident response supports GDPR breach notification requirements"},
+    {"pci_requirement": "12.3", "pci_title": "Risk Management", "gdpr_articles": ["Art. 25", "Art. 32", "Art. 35"], "gdpr_titles": ["Data protection by design and by default", "Security of processing", "Data protection impact assessment"], "mapping_type": "Direct", "notes": "Risk management supports GDPR DPIA and security requirements"},
+    {"pci_requirement": "12.6", "pci_title": "Security Awareness Education", "gdpr_articles": ["Art. 39"], "gdpr_titles": ["Tasks of the data protection officer"], "mapping_type": "Indirect", "notes": "Security awareness supports GDPR DPO training obligations"}
+  ],
+  "metadata": {
+    "pci_dss_version": "4.0",
+    "gdpr_version": "EU 2016/679",
+    "mapping_date": "2026-05-31",
+    "mapping_author": "PCI QSA / AI Systems Architect",
+    "notes": "GDPR is a regulation, not a standard. Mapping indicates alignment of PCI DSS controls with GDPR obligations."
+  }
+}

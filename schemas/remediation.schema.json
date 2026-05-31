@@ -1,0 +1,102 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PCI DSS 4.0 Remediation Schema",
+  "description": "Schema for remediation action items (CAPA)",
+  "type": "object",
+  "required": ["remediation_id", "linked_finding", "action_description", "status"],
+  "properties": {
+    "remediation_id": {
+      "type": "string"
+    },
+    "linked_finding": {
+      "type": "string",
+      "description": "ID of related finding"
+    },
+    "linked_requirement": {
+      "type": "string"
+    },
+    "action_description": {
+      "type": "string",
+      "description": "Detailed corrective action"
+    },
+    "action_type": {
+      "type": "string",
+      "enum": ["Corrective", "Preventive", "Detective", "Compensating"]
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["Critical", "High", "Medium", "Low"]
+    },
+    "complexity": {
+      "type": "string",
+      "enum": ["Low", "Medium", "High", "Complex"]
+    },
+    "estimated_effort": {
+      "type": "string",
+      "description": "Estimated time/resource effort"
+    },
+    "owner": {
+      "type": "string",
+      "description": "Remediation owner"
+    },
+    "assigned_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "target_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "actual_completion_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["Open", "In Progress", "Implemented", "Pending Validation", "Validated", "Overdue", "Cancelled"]
+    },
+    "progress_percentage": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "milestone_dates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "milestone": { "type": "string" },
+          "target_date": { "type": "string", "format": "date" },
+          "actual_date": { "type": "string", "format": "date" },
+          "status": { "type": "string", "enum": ["Not Started", "In Progress", "Completed", "Missed"] }
+        }
+      }
+    },
+    "validation_method": {
+      "type": "string",
+      "description": "How remediation will be validated"
+    },
+    "validation_evidence": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "validator": {
+      "type": "string",
+      "description": "Person validating closure"
+    },
+    "validation_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "escalation_required": {
+      "type": "boolean"
+    },
+    "escalation_date": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}

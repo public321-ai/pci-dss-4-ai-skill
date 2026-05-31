@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PCI DSS 4.0 Control Schema",
+  "description": "Schema for representing PCI DSS 4.0 control assessments",
+  "type": "object",
+  "required": ["requirement_id", "control_name", "status", "assessment_date"],
+  "properties": {
+    "requirement_id": {
+      "type": "string",
+      "description": "PCI DSS 4.0 requirement identifier (e.g., 1.2.1, 8.3.6)",
+      "pattern": "^[0-9]+\.[0-9]+(\.[0-9]+)?$"
+    },
+    "control_name": {
+      "type": "string",
+      "description": "Name of the control"
+    },
+    "requirement_text": {
+      "type": "string",
+      "description": "Full text of the PCI DSS requirement"
+    },
+    "testing_procedures": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Applicable testing procedures from PCI DSS 4.0"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["Implemented", "Partially Implemented", "Not Implemented", "Not Applicable", "Not Tested", "Compensating Control"],
+      "description": "Current implementation status"
+    },
+    "approach": {
+      "type": "string",
+      "enum": ["Defined", "Customized"],
+      "description": "Whether the defined or customized approach is used"
+    },
+    "customized_approach_summary": {
+      "type": "string",
+      "description": "Summary of customized approach if applicable"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["evidence_id", "type", "description", "date"],
+        "properties": {
+          "evidence_id": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": ["Policy", "Procedure", "Configuration", "Log", "Scan Report", "Screenshot", "Attestation", "Test Result", "Other"]
+          },
+          "description": { "type": "string" },
+          "source": { "type": "string" },
+          "date": { "type": "string", "format": "date" },
+          "strength": {
+            "type": "string",
+            "enum": ["Strong", "Medium", "Weak", "Invalid"]
+          },
+          "location": { "type": "string", "description": "File path or URL" }
+        }
+      }
+    },
+    "affected_systems": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of in-scope systems affected by this control"
+    },
+    "risk_rating": {
+      "type": "string",
+      "enum": ["Critical", "High", "Medium", "Low", "Informational", "N/A"]
+    },
+    "risk_score": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 125
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "finding_id": { "type": "string" },
+          "description": { "type": "string" },
+          "severity": { "type": "string", "enum": ["Critical", "High", "Medium", "Low", "Informational"] },
+          "recommendation": { "type": "string" }
+        }
+      }
+    },
+    "compensating_controls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cc_id": { "type": "string" },
+          "description": { "type": "string" },
+          "meets_objective": { "type": "boolean" },
+          "qsa_reviewed": { "type": "boolean" }
+        }
+      }
+    },
+    "assessor_notes": {
+      "type": "string",
+      "description": "Internal notes from the assessor"
+    },
+    "assessment_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "assessor": {
+      "type": "string",
+      "description": "Name or ID of assessor"
+    },
+    "review_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "owner": {
+      "type": "string",
+      "description": "Control owner"
+    }
+  }
+}
